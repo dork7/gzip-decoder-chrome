@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "GZip Text Decoder",
+  "version": "1.0.0",
+  "description": "Finds base64-encoded gzip data on pages, decodes it inline, and highlights the result.",
+
+  "permissions": ["activeTab", "tabs"],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GZip Decoder"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "gzip-decoder@extension.local",
+      "strict_min_version": "113.0"
+    }
+  }
+}

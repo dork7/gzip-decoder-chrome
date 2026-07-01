@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GZip Decoder — Test Page</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    h1 { color: #1c1917; }
+    h2 { color: #44403c; margin-top: 32px; }
+    .card { background: #f5f5f4; border: 1px solid #d6d3d1; border-radius: 8px; padding: 16px; margin: 12px 0; }
+    code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #e7e5e4; padding: 2px 5px; border-radius: 3px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>GZip Decoder Extension — Test Page</h1>
+  <p>This page contains several base64-encoded gzip payloads. Open the extension popup and click <strong>Scan Page</strong> to decode them.</p>
+
+  <h2>Example 1 — Inline JSON payload</h2>
+  <div class="card">
+    <p>API response token: <code>H4sIAAAAAAAAE6tWKi1OLVKyUnLMyUxOVdJRKsrPSVWyUkpMyc3MU9JRKsnPTs0D8ZOSdQ2NjEGimbmpxSWJuQVKVobmhpYWRgYWBga1AHf+IyBIAAAA</code></p>
+  </div>
+
+  <h2>Example 2 — Multiple payloads in one block</h2>
+  <div class="card">
+    <p>First value: H4sIAAAAAAAAE6tWKi1OLVKyUnLMyUxOVdJRKsrPSVWyUkpMyc3MU9JRKsnPTs0D8ZOSdQ2NjEGimbmpxSWJuQVKVobmhpYWRgYWBga1AHf+IyBIAAAA and second value: H4sIAAAAAAAAE6tWKi1OLVKyUnLMyUxOVdJRKsrPSVWyUkpMyc3MU9JRKsnPTs0D8ZOSdQ2NjEGimbmpxSWJuQVKVobmhpYWRgYWBga1AHf+IyBIAAAA — both should be decoded.</p>
+  </div>
+
+  <h2>Example 3 — Plain text (not gzip)</h2>
+  <div class="card">
+    <p>This is a normal base64 string that is NOT gzip: <code>SGVsbG8gV29ybGQ=</code> — it should be left unchanged.</p>
+  </div>
+
+  <h2>Example 4 — Longer payload</h2>
+  <div class="card">
+    <p>Log line: <strong>H4sIAAAAAAAAE6tWKi1OLVKyUnLMyUxOVdJRKsrPSVWyUkpMyc3MU9JRKsnPTs0D8ZOSdQ2NjEGimbmpxSWJuQVKVobmhpYWRgYWBga1AHf+IyBIAAAA</strong></p>
+  </div>
+</body>
+</html>
