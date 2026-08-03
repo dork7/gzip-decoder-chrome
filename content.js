@@ -90,6 +90,11 @@
     toggle.textContent = '▲ collapse';
     toggle.title = 'Toggle between decoded and original';
 
+    const copyBtn = document.createElement('button');
+    copyBtn.className = 'gzip-copy';
+    copyBtn.textContent = '\u2398 C';
+    copyBtn.title = 'Copy decoded text to clipboard';
+
     const content = document.createElement('span');
     content.className = 'gzip-content';
     content.textContent = prettify(decoded);
@@ -110,8 +115,30 @@
       }
     });
 
+    copyBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const textToCopy = span.dataset.collapsed === 'true' ? original : content.textContent;
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        copyBtn.textContent = '\u2713';
+        copyBtn.title = 'Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = '\u2398 C';
+          copyBtn.title = 'Copy decoded text to clipboard';
+        }, 1500);
+      } catch (_) {
+        copyBtn.textContent = '\u2717';
+        copyBtn.title = 'Copy failed';
+        setTimeout(() => {
+          copyBtn.textContent = '\u2398 C';
+          copyBtn.title = 'Copy decoded text to clipboard';
+        }, 1500);
+      }
+    });
+
     span.appendChild(badge);
     span.appendChild(toggle);
+    span.appendChild(copyBtn);
     span.appendChild(content);
     return span;
   }

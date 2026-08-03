@@ -59,6 +59,27 @@
   background: #fde68a;
 }
 
+/* Copy to clipboard button */
+.gzip-copy {
+  display: inline-block;
+  background: none;
+  border: 1px solid #d97706;
+  border-radius: 3px;
+  color: #92400e;
+  font-size: 0.68em;
+  font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  padding: 1px 5px;
+  margin-right: 6px;
+  cursor: pointer;
+  vertical-align: middle;
+  user-select: none;
+  line-height: 1.4;
+}
+
+.gzip-copy:hover {
+  background: #fde68a;
+}
+
 /* The decoded text body */
 .gzip-content {
   display: inline;
